@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI in Higher Education & Libraries – Discussion Questions</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .slideshow-container {
+      max-width: 900px;
+      width: 95%;
+      background: #020617;
+      border-radius: 18px;
+      padding: 24px 28px 20px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.55);
+      border: 1px solid #1f2937;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      margin: 0 0 8px;
+      color: #facc15;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    .question-number {
+      font-size: 0.9rem;
+      color: #93c5fd;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.4rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      color: #f9fafb;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .left-controls,
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      background: #1d4ed8;
+      color: #f9fafb;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    button:hover {
+      background: #1e40af;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      background: #111827;
+      border: 1px solid #374151;
+      color: #e5e7eb;
+    }
+
+    button.secondary:hover {
+      background: #0b1120;
+    }
+
+    input[type="number"] {
+      width: 70px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.85rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: #d1d5db;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-line {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .countdown {
+      font-weight: 600;
+      color: #f97316;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #111827;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #eab308);
+      transition: width 0.25s linear;
+    }
+
+    @media (max-width: 600px) {
+      .question-text {
+        font-size: 1.1rem;
+      }
+      h1 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="slideshow-container">
+    <h1>AI in Higher Education & Libraries</h1>
+    <div class="subtitle">Roundtable Discussion Questions (FLVC)</div>
+
+    <div class="question-number" id="questionNumber"></div>
+    <div class="question-text" id="questionText"></div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="controls">
+      <div class="left-controls">
+        <button class="secondary" id="prevBtn">⟵ Previous</button>
+        <button id="playPauseBtn">▶ Play</button>
+        <button class="secondary" id="nextBtn">Next ⟶</button>
+      </div>
+
+      <div class="right-controls">
+        <label>
+          Seconds per slide:
+          <input type="number" id="intervalInput" min="3" step="1" value="30">
+        </label>
+        <button class="secondary" id="applyIntervalBtn">Update</button>
+      </div>
+    </div>
+
+    <div class="status-line">
+      <span id="slideStatus"></span>
+      <span>Next slide in: <span class="countdown" id="countdownText">–</span></span>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // Original 10
+      "What does “AI in the library/university” mean to you — as a tool, a partner, or a disruptor?",
+      "How do you see AI changing the core mission of academic libraries (e.g., access, discovery, mediation, information literacy)?",
+      "In what ways might AI act as a “chaos theorist” — i.e., unintended, disruptive force — in higher education?",
+      "As educators and librarians, should we actively embed AI (e.g., generative AI, adaptive learning tools) into curricula — or rather treat it as a student support service?",
+      "How might AI shape or reshape our notions of critical thinking, information literacy, and inquiry-based learning?",
+      "Can AI help address inequities in higher education — access, retention, personalized support — or might it exacerbate them?",
+      "What kind of institutional governance, policy, or strategy should libraries (or universities) develop to manage AI responsibly?",
+      "How should libraries address the risk of misinformation, bias, and ethical pitfalls when offering AI-based services (search, recommendations, summaries)?",
+      "What skills and capacities should library staff and faculty develop now to lead effectively in an AI-driven future?",
+      "If AI adoption accelerates rapidly over the next 5–10 years, what might a “transformed” university/library look like — and what kinds of future challenges or opportunities might emerge?",
+
+      // 10 provocative questions
+      "If AI becomes a student’s first point of inquiry, what is the library’s role when the “reference desk” is now a chatbot?",
+      "What if AI platforms become the dominant “discovery layer” — and libraries no longer control how students find information?",
+      "If AI-generated content floods the scholarly ecosystem, how should libraries decide what counts as credible knowledge?",
+      "Could AI replace certain library functions — cataloging, metadata creation, reference — and if so, should it?",
+      "If AI systems can tutor, write, summarize, and critique, what happens to the development of student critical thinking skills?",
+      "Should libraries provide AI tools directly — or avoid them because of privacy, copyright, and bias risks?",
+      "Are libraries prepared for a world where AI agents autonomously browse, retrieve, summarize, and interpret entire collections?",
+      "If AI becomes a chaos agent — creating misinformation, hallucinations, or biased outputs — how should libraries respond as “anchors of truth”?",
+      "What happens to pedagogy when AI can individualize learning paths better than instructors can?",
+      "If a university had to choose between investing in traditional library growth or AI-driven learning ecosystems, what argument would you make to protect the library’s future?"
+    ];
+
+    const questionNumberEl = document.getElementById("questionNumber");
+    const questionTextEl = document.getElementById("questionText");
+    const slideStatusEl = document.getElementById("slideStatus");
+    const countdownTextEl = document.getElementById("countdownText");
+    const progressFillEl = document.getElementById("progressFill");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const intervalInput = document.getElementById("intervalInput");
+    const applyIntervalBtn = document.getElementById("applyIntervalBtn");
+
+    let currentIndex = 0;
+    let intervalMs = parseInt(intervalInput.value, 10) * 1000;
+    let slideTimer = null;
+    let countdownTimer = null;
+    let remainingSeconds = intervalMs / 1000;
+    let isPlaying = false;
+
+    function showQuestion(index) {
+      const total = questions.length;
+      currentIndex = ((index % total) + total) % total; // wrap around
+      questionNumberEl.textContent = `Question ${currentIndex + 1} of ${total}`;
+      questionTextEl.textContent = questions[currentIndex];
+      slideStatusEl.textContent = `Now showing: Question ${currentIndex + 1}`;
+      resetCountdown();
+    }
+
+    function resetCountdown() {
+      remainingSeconds = intervalMs / 1000;
+      updateCountdown();
+      progressFillEl.style.width = "0%";
+    }
+
+    function updateCountdown() {
+      if (!isPlaying) {
+        countdownTextEl.textContent = "paused";
+        progressFillEl.style.width = "0%";
+        return;
+      }
+      countdownTextEl.textContent = `${Math.max(0, Math.ceil(remainingSeconds))}s`;
+      const elapsed = (intervalMs / 1000) - remainingSeconds;
+      const ratio = Math.max(0, Math.min(1, elapsed / (intervalMs / 1000)));
+      progressFillEl.style.width = `${ratio * 100}%`;
+    }
+
+    function startTimers() {
+      clearTimers();
+      isPlaying = true;
+      playPauseBtn.textContent = "⏸ Pause";
+      resetCountdown();
+
+      slideTimer = setInterval(() => {
+        currentIndex = (currentIndex + 1) % questions.length;
+        showQuestion(currentIndex);
+      }, intervalMs);
+
+      countdownTimer = setInterval(() => {
+        remainingSeconds -= 1;
+        if (remainingSeconds < 0) remainingSeconds = 0;
+        updateCountdown();
+      }, 1000);
+    }
+
+    function clearTimers() {
+      if (slideTimer) clearInterval(slideTimer);
+      if (countdownTimer) clearInterval(countdownTimer);
+      slideTimer = null;
+      countdownTimer = null;
+    }
+
+    function pauseSlideshow() {
+      isPlaying = false;
+      clearTimers();
+      playPauseBtn.textContent = "▶ Play";
+      countdownTextEl.textContent = "paused";
+      progressFillEl.style.width = "0%";
+    }
+
+    // Event handlers
+    prevBtn.addEventListener("click", () => {
+      showQuestion(currentIndex - 1);
+      if (isPlaying) startTimers();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      showQuestion(currentIndex + 1);
+      if (isPlaying) startTimers();
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        pauseSlideshow();
+      } else {
+        startTimers();
+      }
+    });
+
+    applyIntervalBtn.addEventListener("click", () => {
+      const val = parseFloat(intervalInput.value);
+      if (!isNaN(val) && val > 0) {
+        intervalMs = val * 1000;
+        if (isPlaying) startTimers(); // restart with new timing
+      } else {
+        alert("Please enter a valid number of seconds (e.g., 15, 30, 60).");
+      }
+    });
+
+    // Optional: allow left/right arrow keys to navigate
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        prevBtn.click();
+      } else if (e.key === "ArrowRight") {
+        nextBtn.click();
+      } else if (e.key === " ") {
+        // Space toggles play/pause
+        e.preventDefault();
+        playPauseBtn.click();
+      }
+    });
+
+    // Initialize
+    showQuestion(currentIndex);
+    pauseSlideshow(); // start in paused mode
+  </script>
+</body>
+</html>
