@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic portfolio and PhD research website of Mahesh Neelakanta. Focusing on Generative AI and Drone Swarms.">
+  <meta name="keywords" content="PhD Research, Drone Swarms, Generative AI, Virtual Reality, Augmented Reality, Cloud Computing, Florida Atlantic University, Mahesh Neelakanta">
+  <meta name="author" content="Mahesh Neelakanta">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mahesh Neelakanta | PhD Student in Computer Science">
+  <meta property="og:description" content="Academic portfolio and PhD research website of Mahesh Neelakanta. Focusing on Generative AI, Drone Swarms, VR/AR, and Cloud Infrastructure.">
+  <meta property="og:image" content="assets/images/mahesh.jpg">
+
+  <title>Mahesh Neelakanta | PhD Student in Computer Science</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="#hero" class="logo">Mahesh Neelakanta</a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#research" class="nav-link">Research</a></li>
+          <li><a href="#publications" class="nav-link">Publications</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#grants" class="nav-link">Grants</a></li>
+          <li><a href="#news" class="nav-link">News</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Theme">
+        <!-- Sun Icon for Light Mode -->
+        <svg class="sun-icon" viewBox="0 0 24 24">
+          <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41z"/>
+        </svg>
+        <!-- Moon Icon for Dark Mode -->
+        <svg class="moon-icon" viewBox="0 0 24 24">
+          <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-8.9 8.2-9.8.6-.1 1.2.3 1.3.9.1.6-.2 1.2-.8 1.4-3.7 1-6.3 4.3-6.3 8.2 0 4.4 3.6 8 8 8 3.9 0 7.2-2.6 8.2-6.3.2-.6.8-.9 1.4-.8.6.1 1 .7.9 1.3-.9 4.7-5 8.2-9.8 8.2z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container grid-2">
+      <div class="hero-content">
+        <span class="hero-subtitle">PhD Student & Researcher</span>
+        <h1 class="hero-title">Hi, I'm <span id="hero-title-name">Mahesh Neelakanta</span></h1>
+        <p class="hero-tagline" id="hero-role-title">Ph.D. Student in Computer Science</p>
+        <p class="hero-description" id="hero-institution-info">Department of Electrical Engineering & Computer Science, Florida Atlantic University</p>
+        <p class="hero-description" id="hero-advisor-info">Advised by Dr. Imad Mahgoub</p>
+        
+        <div class="hero-actions">
+          <a href="#publications" class="btn-primary">
+            View Publications
+            <svg style="width:1.1rem; height:1.1rem; fill:currentColor;" viewBox="0 0 24 24">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+            </svg>
+          </a>
+          <a href="#about" class="btn-secondary">About Me</a>
+        </div>
+        
+        <div class="social-links" id="hero-socials">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+      
+      <div class="hero-avatar-container">
+        <div class="hero-avatar-glow"></div>
+        <img id="profile-avatar-img" class="hero-avatar" src="" alt="Mahesh Neelakanta Profile">
+        
+        <!-- Interactive AI Drone Component -->
+        <div class="interactive-drone-box" id="drone-zone">
+          <div class="drone-status-text" id="drone-status">AI Pilot: Autonomous Hover</div>
+          <div class="drone" id="interactive-drone">
+            <svg class="drone-svg" viewBox="0 0 120 80">
+              <!-- Arm lines -->
+              <line x1="25" y1="20" x2="95" y2="60" stroke="var(--text-muted)" stroke-width="4" stroke-linecap="round" />
+              <line x1="95" y1="20" x2="25" y2="60" stroke="var(--text-muted)" stroke-width="4" stroke-linecap="round" />
+              
+              <!-- Arm highlights -->
+              <line x1="25" y1="20" x2="60" y2="40" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+              <line x1="95" y1="20" x2="60" y2="40" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+              
+              <!-- Motors -->
+              <circle cx="25" cy="20" r="7" fill="var(--bg-tertiary)" stroke="var(--border-color)" stroke-width="2" />
+              <circle cx="95" cy="20" r="7" fill="var(--bg-tertiary)" stroke="var(--border-color)" stroke-width="2" />
+              <circle cx="25" cy="60" r="7" fill="var(--bg-tertiary)" stroke="var(--border-color)" stroke-width="2" />
+              <circle cx="95" cy="60" r="7" fill="var(--bg-tertiary)" stroke="var(--border-color)" stroke-width="2" />
+              
+              <!-- Propellers -->
+              <g class="drone-prop" style="--prop-x: 25px; --prop-y: 20px;">
+                <ellipse cx="25" cy="20" rx="20" ry="2.5" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.7"/>
+                <line x1="10" y1="20" x2="40" y2="20" stroke="var(--text-primary)" stroke-width="2" />
+              </g>
+              <g class="drone-prop" style="--prop-x: 95px; --prop-y: 20px;">
+                <ellipse cx="95" cy="20" rx="20" ry="2.5" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.7"/>
+                <line x1="80" y1="20" x2="110" y2="20" stroke="var(--text-primary)" stroke-width="2" />
+              </g>
+              <g class="drone-prop" style="--prop-x: 25px; --prop-y: 60px;">
+                <ellipse cx="25" cy="60" rx="20" ry="2.5" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.7"/>
+                <line x1="10" y1="60" x2="40" y2="60" stroke="var(--text-primary)" stroke-width="2" />
+              </g>
+              <g class="drone-prop" style="--prop-x: 95px; --prop-y: 60px;">
+                <ellipse cx="95" cy="60" rx="20" ry="2.5" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.7"/>
+                <line x1="80" y1="60" x2="110" y2="60" stroke="var(--text-primary)" stroke-width="2" />
+              </g>
+              
+              <!-- Motor LEDs (off by default) -->
+              <circle class="drone-led led-lf" cx="25" cy="20" r="2" fill="#555" />
+              <circle class="drone-led led-rf" cx="95" cy="20" r="2" fill="#555" />
+              <circle class="drone-led led-lb" cx="25" cy="60" r="2" fill="#555" />
+              <circle class="drone-led led-rb" cx="95" cy="60" r="2" fill="#555" />
+              
+              <!-- Central Body Pod -->
+              <rect class="drone-body" x="42" y="28" width="36" height="24" rx="8" fill="var(--bg-secondary)" stroke="var(--accent)" stroke-width="2" />
+              <!-- AI Core Light -->
+              <circle class="drone-core" cx="60" cy="40" r="4.5" fill="var(--text-muted)" />
+              <circle class="drone-sensor" cx="70" cy="35" r="1.5" fill="#e63946" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me & Education Timeline -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="about-container">
+        <div>
+          <p id="about-bio-text">Loading bio...</p>
+          <p id="about-research-summary">Loading research summary...</p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.4rem; margin-bottom: 1.5rem;">Education</h3>
+          <div class="timeline" id="education-timeline">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Interests -->
+  <section id="research">
+    <div class="container">
+      <h2>Research Interests</h2>
+      <p style="max-width: 700px; margin-bottom: 3rem;">My research centers around building theoretical foundations and practical algorithms to coordinate autonomous, decentralized drone swarms using Generative AI models.</p>
+      <div class="grid-interests" id="interests-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications Section -->
+  <section id="publications">
+    <div class="container">
+      <h2>Publications</h2>
+      <p style="max-width: 700px; margin-bottom: 2rem;">Selected publications in machine learning venues. Authors are ordered alphabetically unless specified. Self is bolded.</p>
+      
+      <div class="publications-filter">
+        <button class="filter-btn active" onclick="filterPublications('all', event)">All</button>
+        <button class="filter-btn" onclick="filterPublications('journal', event)">Journals</button>
+        <button class="filter-btn" onclick="filterPublications('conference', event)">Conferences</button>
+        <button class="filter-btn" onclick="filterPublications('preprint', event)">Preprints</button>
+      </div>
+
+      <div class="pub-list" id="publications-list">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <p style="max-width: 700px; margin-bottom: 3rem;">Open source software toolkits and systems developed during my academic research.</p>
+      <div class="grid-3" id="projects-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Grants & Awards -->
+  <section id="grants">
+    <div class="container">
+      <h2>Grants & Fellowships</h2>
+      <p style="max-width: 700px; margin-bottom: 3rem;">Academic fellowships and sponsored research projects funding my doctoral studies.</p>
+      <div class="grants-list" id="grants-list-container">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section id="news">
+    <div class="container">
+      <h2>News & Updates</h2>
+      <p style="max-width: 700px; margin-bottom: 2rem;">Latest milestones, presentations, and announcements.</p>
+      <div class="news-container">
+        <div class="news-list" id="news-list-container">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer>
+    <div class="container">
+      <div class="contact-info">
+        <div class="contact-item">
+          <!-- Mail icon -->
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a id="footer-email-link" href=""><span id="footer-email">Loading email...</span></a>
+        </div>
+        <div class="contact-item">
+          <!-- Location pin icon -->
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span id="footer-office">Loading office...</span>
+        </div>
+      </div>
+      <p class="footer-text">&copy; <span id="current-year">2026</span> <span class="meta-name">Mahesh Neelakanta</span>. All rights reserved.</p>
+      <p class="footer-text" style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.6;">Designed and coded with &hearts; for PhD researchers.</p>
+    </div>
+  </footer>
+
+  <!-- Script tags -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="drone.js"></script>
+  <script>
+    // Update current year dynamically
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
